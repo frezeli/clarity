@@ -1,0 +1,100 @@
+{
+    "version":  1,
+    "items":  [
+                  {
+                      "id":  "clarity-crisp",
+                      "type":  "preset",
+                      "name":  "Clarity Crisp",
+                      "author":  "Clarity",
+                      "description":  "Light sharpening and a touch of colour. Keeps the image clean and makes players and edges easier to pick out.",
+                      "license":  "MIT",
+                      "file":  "presets/Clarity Crisp.ini",
+                      "tags":  [
+                                   "pvp",
+                                   "sharpen",
+                                   "light"
+                               ],
+                      "sha256":  "91e59fcfff34db3b45ba75582d6ff3ee5ce7bd617b771fa18bc8b60ee2c3d426",
+                      "size":  328
+                  },
+                  {
+                      "id":  "clarity-vivid",
+                      "type":  "preset",
+                      "name":  "Clarity Vivid",
+                      "author":  "Clarity",
+                      "description":  "Richer colour and contrast with deeper blacks. A punchier look for cruising and clips.",
+                      "license":  "MIT",
+                      "file":  "presets/Clarity Vivid.ini",
+                      "tags":  [
+                                   "colour",
+                                   "contrast"
+                               ],
+                      "sha256":  "28128d2ffcc2c2ca8fccbd53c9ebdd1cb99840946d8e2598c0e9e44b507cf446",
+                      "size":  505
+                  },
+                  {
+                      "id":  "clarity-night",
+                      "type":  "preset",
+                      "name":  "Clarity Night",
+                      "author":  "Clarity",
+                      "description":  "Lifts dark areas and shadows so you can see more at night and indoors, plus light sharpening.",
+                      "license":  "MIT",
+                      "file":  "presets/Clarity Night.ini",
+                      "tags":  [
+                                   "pvp",
+                                   "night",
+                                   "brightness"
+                               ],
+                      "sha256":  "5bb362c5fabdd377fcb5fd5aa966d6ed49e977b1828c74d42680f75223b18d81",
+                      "size":  519
+                  },
+                  {
+                      "id":  "xh-red-dot",
+                      "type":  "crosshair",
+                      "name":  "Red Dot",
+                      "author":  "Clarity",
+                      "description":  "Round red dot with a dark outline.",
+                      "license":  "MIT",
+                      "file":  "crosshairs/Red Dot.png",
+                      "preview":  "crosshairs/Red Dot.png",
+                      "sha256":  "c1eefa43957f29338bdfced6c56a7e0426883fc09351dd215ed86143416b07b3",
+                      "size":  451
+                  },
+                  {
+                      "id":  "xh-yellow-plus-gap",
+                      "type":  "crosshair",
+                      "name":  "Yellow Plus Gap",
+                      "author":  "Clarity",
+                      "description":  "Gap plus in bright yellow.",
+                      "license":  "MIT",
+                      "file":  "crosshairs/Yellow Plus Gap.png",
+                      "preview":  "crosshairs/Yellow Plus Gap.png",
+                      "sha256":  "8cbf5b857903ee92701b3856daef879186e36a08423d7c9eca023a6b04f81d1e",
+                      "size":  255
+                  },
+                  {
+                      "id":  "xh-magenta-circle-dot",
+                      "type":  "crosshair",
+                      "name":  "Magenta Circle Dot",
+                      "author":  "Clarity",
+                      "description":  "Ring with a centre dot in magenta. Stands out on green and grey maps.",
+                      "license":  "MIT",
+                      "file":  "crosshairs/Magenta Circle Dot.png",
+                      "preview":  "crosshairs/Magenta Circle Dot.png",
+                      "sha256":  "ff179d5c6d328427dc90a76db451d889d83c29b9c0f70ba41ace7e627746bdf4",
+                      "size":  1374
+                  },
+                  {
+                      "id":  "xh-green-plus-small",
+                      "type":  "crosshair",
+                      "name":  "Green Plus Small",
+                      "author":  "Clarity",
+                      "description":  "Small solid plus in green.",
+                      "license":  "MIT",
+                      "file":  "crosshairs/Green Plus Small.png",
+                      "preview":  "crosshairs/Green Plus Small.png",
+                      "sha256":  "7eb611a95eb60206afc8d8f2e1ed3db5f9d463fa4452be12ebeba5067b6efe9c",
+                      "size":  257
+                  }
+              ]
+}
