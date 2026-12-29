@@ -9,7 +9,7 @@
 - **One-click ReShade.** Downloads the official ReShade from [reshade.me](https://reshade.me) and installs it into `FiveM.app\plugins`. Anything it replaces is backed up first.
 - **GTA crosshair hider.** A ReShade effect paints over GTA's reticle in the middle of the screen, blending it with the pixels around it. Because it runs inside ReShade, it also works on servers that block game-file mods (pure mode).
 - **PNG crosshairs.** 20 built-in crosshairs (plus, dots, circles, T, X and more), or add your own PNGs. Adjust size, opacity and position, and set a hotkey to toggle it in game.
-- **Presets.** Import `.ini` or `.zip` ReShade presets, switch between them with in-game hotkeys, and let Clarity download any shaders a preset needs from the official shader repositories. Your crosshair is added to every preset automatically.
+- **Presets.** Import `.ini` or `.zip` ReShade presets, switch between them with in-game hotkeys (press a preset's hotkey again to turn its effects off, leaving just your crosshair, and once more to turn them back on), and let Clarity download any shaders a preset needs from the official shader repositories. Your crosshair is added to every preset automatically.
 - **FPS packs.** Install graphics and FPS packs into FiveM's `citizen` and `mods` folders. The original files are backed up and put back when you turn a pack off, and Clarity tells you when a FiveM update has undone a pack.
 - **Online gallery.** Install presets, crosshairs and packs in one click. Every file is checked against its SHA-256 fingerprint before it's installed.
 

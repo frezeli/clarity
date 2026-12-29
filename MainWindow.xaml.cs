@@ -61,6 +61,8 @@ namespace Clarity
                 {
                     ReShadeManager.EnsureConfig();
                     var adopted = PresetManager.AdoptActivePreset();
+                    // Picks up effects added in game since last time, so hotkeys turn those off too.
+                    if (!Env.GameRunning()) PresetManager.SyncToggles();
                     if (adopted != null)
                         SetStatus($"Found your ReShade preset and copied it into Clarity as \"{adopted}\". The original file wasn't changed.");
                 }
@@ -395,7 +397,7 @@ namespace Clarity
         void PresetList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var p = SelectedPreset;
-            UsePresetBtn.IsEnabled = p != null && !p.Active;
+            UsePresetBtn.IsEnabled = p != null && (!p.Active || p.TurnedOff);
             PresetKeyBtn.IsEnabled = DeletePresetBtn.IsEnabled = p != null;
             ClearPresetKeyBtn.IsEnabled = p != null && !p.Key.IsEmpty;
             if (_captureBtn != PresetKeyBtn) PresetKeyBtn.Content = p == null || p.Key.IsEmpty ? "Set hotkey" : "Hotkey: " + p.Key;
@@ -450,9 +452,9 @@ namespace Clarity
         async void UsePreset_Click(object sender, RoutedEventArgs e)
         {
             var p = SelectedPreset;
-            if (p == null || p.Active) return;
+            if (p == null || (p.Active && !p.TurnedOff)) return;
             if (ReShadeManager.InstalledVersion() == null) { SetStatus("Install ReShade on the Home page first.", true); return; }
-            await Run(() => { CrosshairManager.InjectInto(p.Path, _xh); PresetManager.Activate(p.Path); },
+            await Run(() => { PresetManager.TurnOn(p.Path); CrosshairManager.InjectInto(p.Path, _xh); PresetManager.Activate(p.Path); },
                 $"\"{p.Name}\" is now your active preset." + (Env.GameRunning() ? " Restart FiveM to load it." : ""));
         }
 
@@ -464,7 +466,8 @@ namespace Clarity
             {
                 if (ReShadeManager.InstalledVersion() == null) throw new UserError("Install ReShade first.");
                 PresetManager.SetHotkey(p.Path, k);
-                SetStatus(k.IsEmpty ? $"Hotkey removed from \"{p.Name}\"." : $"Press {k} in game to switch to \"{p.Name}\".");
+                SetStatus((k.IsEmpty ? $"Hotkey removed from \"{p.Name}\"." : $"Press {k} in game for \"{p.Name}\", and again to turn it off or on.") +
+                    (Env.GameRunning() ? " Restart FiveM first." : ""));
             });
         }
 
