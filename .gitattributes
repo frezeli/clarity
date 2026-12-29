@@ -1,5 +1,1 @@
-# Gallery files are verified by sha256 in gallery/index.json, so git must never rewrite them.
-gallery/** -text
-
-*.png binary
 *.ico binary
