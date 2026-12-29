@@ -13,11 +13,13 @@ namespace Clarity.Core
         public List<string> Effects { get; set; } = new List<string>();
         public List<string> Missing { get; set; } = new List<string>();
         public bool Active { get; set; }
+        public bool TurnedOff { get; set; }
         public Hotkey Key { get; set; }
 
         public string Summary =>
             (Effects.Count == 0 ? "No effects enabled" : $"{Effects.Count} effect{(Effects.Count == 1 ? "" : "s")}") +
-            (Key.IsEmpty ? "" : $"  ·  hotkey {Key}");
+            (Key.IsEmpty ? "" : $"  ·  hotkey {Key}") +
+            (TurnedOff ? "  ·  turned off in game" : "");
         public string MissingText => Missing.Count == 0 ? "" : $"{Missing.Count} missing shader{(Missing.Count == 1 ? "" : "s")}";
         public bool HasMissing => Missing.Count > 0;
     }
@@ -27,9 +29,9 @@ namespace Clarity.Core
     {
         public static readonly string Dir = System.IO.Path.Combine(Env.DataDir, "Presets");
 
-        /// <summary>Effect files enabled in a preset ("Tech@File.fx" → "File.fx"), Clarity's own excluded.</summary>
+        /// <summary>Effect files used by a preset ("Tech@File.fx" → "File.fx"), Clarity's own excluded.</summary>
         public static List<string> EnabledEffects(Ini preset) =>
-            Ini.List(preset.Get("", "Techniques"))
+            PresetToggle.Techniques(preset)
                .Select(t => t.Contains("@") ? t.Substring(t.IndexOf('@') + 1) : null)
                .Where(f => f != null && !f.Equals(CrosshairManager.EffectFile, StringComparison.OrdinalIgnoreCase))
                .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -50,6 +52,7 @@ namespace Clarity.Core
                     Path = f,
                     Name = System.IO.Path.GetFileNameWithoutExtension(f),
                     Effects = fx,
+                    TurnedOff = PresetToggle.IsOff(ini),
                     Missing = fx.Where(x => !installed.Contains(x)).ToList(),
                     Active = active != null && string.Equals(System.IO.Path.GetFullPath(f), System.IO.Path.GetFullPath(active), StringComparison.OrdinalIgnoreCase),
                     Key = Hotkey.Parse(Env.Settings.Get("PresetKeys", System.IO.Path.GetFileName(f))),
@@ -105,7 +108,11 @@ namespace Clarity.Core
                 File.Copy(path, dest);
                 imported.Add(dest);
             }
-            foreach (var p in imported) CrosshairManager.InjectInto(p);
+            foreach (var p in imported)
+            {
+                SyncToggle(p, new Hotkey());
+                CrosshairManager.InjectInto(p);
+            }
             return imported;
         }
 
@@ -144,6 +151,37 @@ namespace Clarity.Core
 
         public static void Activate(string path) => ReShadeManager.SetActivePreset(path);
 
+        /// <summary>Turns a preset back on if it was switched off with its hotkey.</summary>
+        public static void TurnOn(string path)
+        {
+            var ini = new Ini(path);
+            if (PresetToggle.TurnOn(ini)) ini.Save();
+        }
+
+        static void SyncToggle(string path, Hotkey key)
+        {
+            var ini = new Ini(path);
+            bool first = !key.IsEmpty && ini.Get("", "ClarityPresetKey") == null;
+            if (!PresetToggle.Sync(ini, key.IsEmpty ? null : key.ToReShade())) return;
+            if (first)
+            {
+                var backup = System.IO.Path.Combine(Env.BackupDir, "Presets");
+                Directory.CreateDirectory(backup);
+                File.Copy(path, Env.Unique(backup, System.IO.Path.GetFileName(path)));
+            }
+            ini.Save();
+        }
+
+        /// <summary>Makes each preset's hotkey also turn that preset's effects off and on.</summary>
+        public static void SyncToggles()
+        {
+            Directory.CreateDirectory(Dir);
+            var keys = Directory.GetFiles(Dir, "*.ini")
+                .ToDictionary(f => f, f => Hotkey.Parse(Env.Settings.Get("PresetKeys", System.IO.Path.GetFileName(f))));
+            foreach (var p in keys) SyncToggle(p.Key, p.Value);
+            if (Env.FiveMApp != null && keys.Values.Any(k => !k.IsEmpty)) ReShadeManager.EnsureToggleSettings();
+        }
+
         public static void Delete(string path)
         {
             var name = System.IO.Path.GetFileName(path);
@@ -174,6 +212,7 @@ namespace Clarity.Core
         public static void ApplyHotkeys()
         {
             if (Env.FiveMApp == null) return;
+            SyncToggles();
             var items = Env.Settings.Keys("PresetKeys")
                 .Select(n => (key: Hotkey.Parse(Env.Settings.Get("PresetKeys", n)), path: System.IO.Path.Combine(Dir, n)))
                 .Where(x => File.Exists(x.path))

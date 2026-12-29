@@ -174,6 +174,18 @@ namespace Clarity.Core
             ini.Save();
         }
 
+        /// <summary>
+        /// Turning a preset off with its hotkey relies on ReShade saving the change into the preset,
+        /// and on it still loading the effects that are off.
+        /// </summary>
+        public static void EnsureToggleSettings()
+        {
+            var ini = LoadIni();
+            ini.Set("OVERLAY", "AutoSavePreset", "1");
+            ini.Set("GENERAL", "SkipLoadingDisabledEffects", "0");
+            ini.Save();
+        }
+
         /// <summary>Writes ReShade's built-in "press key → load preset" shortcuts.</summary>
         public static void SetPresetShortcuts((Hotkey key, string path)[] shortcuts)
         {
